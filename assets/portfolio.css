@@ -32,12 +32,19 @@ h1, h2, h3, p, figure { margin: 0; }
 .brand { display: inline-flex; gap: 11px; align-items: center; width: fit-content; font-weight: 800; white-space: nowrap; }
 .monogram { display: grid; grid-auto-flow: column; align-items: center; justify-content: center; width: 40px; height: 38px; border: 1px solid #ff91d289; background: #40234e; border-radius: 10px; font: italic 800 24px/1 var(--display); letter-spacing: -.025em; }
 .monogram span { color: var(--pink); }
-.nav nav { display: flex; flex-wrap: wrap; gap: clamp(14px, 3vw, 35px); }
-.nav nav a, .header-play { font-size: .9rem; font-weight: 700; }
-.nav nav a { color: var(--muted); padding-block: 10px; }
-.nav nav a:hover, .nav nav [aria-current] { color: var(--pink); }
-.header-play { justify-self: end; display: inline-flex; gap: 9px; align-items: center; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.primary-nav { display: flex; flex-wrap: wrap; gap: clamp(14px, 3vw, 35px); }
+.primary-nav a, .header-play { font-size: .9rem; font-weight: 700; }
+.primary-nav a { color: var(--muted); padding-block: 10px; }
+.primary-nav a:hover, .primary-nav [aria-current] { color: var(--pink); }
+.nav-tools { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.header-play { display: inline-flex; gap: 9px; align-items: center; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; white-space: nowrap; }
 .header-play:hover { background: #ffffff14; }
+.language-switch { display: flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid #ffffff3d; border-radius: 9px; background: #251731; }
+.language-switch a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 46px; min-height: 36px; padding: 4px 6px; border-radius: 6px; color: var(--muted); font-size: .875rem; font-weight: 800; line-height: 1; }
+.language-switch a:hover, .language-switch [aria-current] { color: var(--text); background: #56335f; }
+.flag { display: inline-block; flex: 0 0 auto; width: 18px; height: 12px; border: 1px solid #fff4; border-radius: 2px; }
+.flag-it { background: linear-gradient(90deg, #00844b 0 33.333%, #fff 33.333% 66.667%, #d92941 66.667%); }
+.flag-en { background: linear-gradient(0deg, transparent 39%, #cd2848 39% 61%, transparent 61%), linear-gradient(90deg, transparent 43%, #cd2848 43% 57%, transparent 57%), linear-gradient(0deg, transparent 33%, #fff 33% 67%, transparent 67%), linear-gradient(90deg, transparent 38%, #fff 38% 62%, transparent 62%), linear-gradient(35deg, transparent 45%, #fff 45% 55%, transparent 55%), linear-gradient(-35deg, transparent 45%, #fff 45% 55%, transparent 55%), #223a78; }
 .play-icon { flex: 0 0 auto; display: inline-block; height: 13px; width: 12px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
 .hero { position: relative; isolation: isolate; overflow: clip; background: #271232; }
@@ -175,17 +182,19 @@ details p { padding-bottom: 17px; }
 @media (max-width: 900px) {
   .shell { width: calc(100% - 56px); }
   .nav { gap: 15px; }
+  .header-play { display: none; }
   .hero-grid { min-height: 595px; grid-template-columns: minmax(0, 1fr) minmax(285px, .9fr); gap: 20px; }
   .hero h1 { font-size: clamp(4.6rem, 11vw, 6.4rem); }
   .test-grid { gap: 32px; }
 }
 
 @media (max-width: 700px) {
-  :root { --header: 60px; }
+  :root { --header: 94px; }
   .shell { width: calc(100% - 36px); }
-  .nav { grid-template-columns: auto 1fr; }
-  .nav nav { justify-content: end; }
-  .brand-name, .header-play { display: none; }
+  .nav { grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding-top: 7px; }
+  .brand-name { white-space: normal; line-height: 1.15; }
+  .nav-tools { grid-column: 2; grid-row: 1; }
+  .primary-nav { grid-column: 1 / -1; justify-content: start; gap: 24px; }
   .hero-grid { display: grid; grid-template-columns: 1fr; min-height: 0; padding-block: 53px 29px; gap: 22px; }
   .hero h1 { font-size: clamp(3.9rem, 15vw, 6.2rem); margin-block: 20px; }
   .hero-picture { background-position: 61% center; }
@@ -208,8 +217,9 @@ details p { padding-bottom: 17px; }
 }
 
 @media (max-width: 370px) {
-  .nav nav { gap: 11px; }
-  .nav nav a { font-size: .84rem; }
+  .primary-nav { gap: 16px; }
+  .primary-nav a { font-size: .84rem; }
+  .site-header .brand { gap: 7px; font-size: .94rem; }
   .preview-choices button { padding-inline: 8px; }
   .hero .button, .card-actions .button { padding-inline: 11px; }
 }

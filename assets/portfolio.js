@@ -1,22 +1,28 @@
+const english = document.documentElement.lang === 'en';
+const storeState = english ? 'On Google Play' : 'Su Google Play';
 const previews = {
   trovaauto: {
-    name: 'Trova Auto', state: 'Su Google Play', href: '#trovaauto',
-    shots: [
+    name: 'Trova Auto', state: storeState, href: '#trovaauto',
+    shots: english ? [
+      ['assets/find-my-car-home.webp', 'Trova Auto home screen with parking controls'],
+      ['assets/find-my-car-saved.webp', 'Saved parking spots in Trova Auto'],
+      ['assets/find-my-car-timer.webp', 'Dialog for setting the parking timer']
+    ] : [
       ['assets/screen1.jpg', 'Schermata principale di Trova Auto'],
       ['assets/screen2.jpg', 'Condivisione delle foto del parcheggio'],
       ['assets/screen3.jpg', 'Selezione della durata del parchimetro']
     ]
   },
   bingo: {
-    name: 'Family Bingo', state: 'Su Google Play', href: '#family-bingo',
+    name: 'Family Bingo', state: storeState, href: '#family-bingo',
     shots: [
-      ['assets/bingo-1.webp', 'Riepilogo delle vincite di Family Bingo'],
-      ['assets/bingo-2.webp', 'Impostazioni delle estrazioni di Family Bingo']
+      ['assets/bingo-1.webp', english ? 'Family Bingo prize summary' : 'Riepilogo delle vincite di Family Bingo'],
+      ['assets/bingo-2.webp', english ? 'Family Bingo draw settings' : 'Impostazioni delle estrazioni di Family Bingo']
     ]
   },
   scootdash: {
-    name: 'ScootDash GPS', state: 'Progetto in test', href: '#scootdash',
-    shots: [['assets/scootdash-preview.webp', 'Navigazione in ScootDash GPS']]
+    name: 'ScootDash GPS', state: english ? 'In testing' : 'Progetto in test', href: '#scootdash',
+    shots: [['assets/scootdash-preview.webp', english ? 'Navigation in ScootDash GPS' : 'Navigazione in ScootDash GPS']]
   }
 };
 
@@ -41,7 +47,9 @@ previewChoices.addEventListener('click', event => {
   previewName.textContent = app.name;
   previewState.textContent = app.state;
   previewLink.href = app.href;
-  previewLink.textContent = button.dataset.preview === 'scootdash' ? 'Scopri il test' : 'Scopri l’app';
+  previewLink.textContent = button.dataset.preview === 'scootdash'
+    ? (english ? 'View the test' : 'Scopri il test')
+    : (english ? 'Explore the app' : 'Scopri l’app');
   previewButtons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
 });
 
@@ -57,7 +65,7 @@ function showShot(index) {
   const [src, alt] = currentShots[currentShot];
   galleryImage.src = src;
   galleryImage.alt = alt;
-  galleryCaption.textContent = `${currentShot + 1} di ${currentShots.length} · ${alt}`;
+  galleryCaption.textContent = `${currentShot + 1} ${english ? 'of' : 'di'} ${currentShots.length} · ${alt}`;
 }
 
 if (typeof gallery.showModal === 'function') {
@@ -104,7 +112,7 @@ const particles = [...document.querySelectorAll('.particle')].map(element => ({
   drift: Number(element.style.getPropertyValue('--drift')),
   inHero: element.parentElement.classList.contains('hero-particles')
 }));
-const navItems = [...header.querySelectorAll('nav a')].map(link => ({
+const navItems = [...header.querySelectorAll('.primary-nav a')].map(link => ({
   link, element: document.querySelector(link.hash)
 }));
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));

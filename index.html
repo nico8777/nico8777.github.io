@@ -7,6 +7,9 @@
   <title>Nicola La Mattina · Sviluppatore Android</title>
   <meta name="description" content="Scopri le app Android di Nicola La Mattina. Scarica Trova Auto e Family Bingo, guarda le anteprime e candidati per i test di ScootDash GPS.">
   <link rel="canonical" href="https://nico8777.github.io/">
+  <link rel="alternate" hreflang="it" href="https://nico8777.github.io/">
+  <link rel="alternate" hreflang="en" href="https://nico8777.github.io/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://nico8777.github.io/">
   <link rel="icon" href="assets/icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nicola La Mattina · Sviluppatore Android">
@@ -17,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/portfolio.css">
+  <script src="assets/portfolio-language.js"></script>
   <script src="assets/portfolio.js" defer></script>
 </head>
 <body>
@@ -28,12 +32,18 @@
         <span class="monogram" aria-hidden="true">NL<span>.</span></span>
         <span class="brand-name">Nicola La Mattina</span>
       </a>
-      <nav aria-label="Navigazione principale">
+      <nav class="primary-nav" aria-label="Navigazione principale">
         <a href="#app">Le app</a>
         <a href="#test">Testa le app</a>
         <a href="#contatti">Contatti</a>
       </nav>
-      <a class="header-play" href="https://play.google.com/store/apps/dev?id=6063218070773152740"><span class="play-icon" aria-hidden="true"></span> Google Play</a>
+      <div class="nav-tools">
+        <nav class="language-switch" aria-label="Lingua del sito">
+          <a href="index.html" hreflang="it" lang="it" aria-label="Italiano" aria-current="page"><span class="flag flag-it" aria-hidden="true"></span>IT</a>
+          <a href="en.html" hreflang="en" lang="en" aria-label="English"><span class="flag flag-en" aria-hidden="true"></span>EN</a>
+        </nav>
+        <a class="header-play" href="https://play.google.com/store/apps/dev?id=6063218070773152740&amp;hl=it"><span class="play-icon" aria-hidden="true"></span> Google Play</a>
+      </div>
     </div>
   </header>
 
@@ -87,7 +97,7 @@
           <p class="eyebrow"><span class="accent-line"></span>Su Google Play</p>
           <h2 id="titolo-app">Le mie <em>app.</em></h2>
         </div>
-        <a class="text-link" href="https://play.google.com/store/apps/dev?id=6063218070773152740">Profilo sviluppatore</a>
+        <a class="text-link" href="https://play.google.com/store/apps/dev?id=6063218070773152740&amp;hl=it">Profilo sviluppatore</a>
       </header>
 
       <div class="app-grid">
@@ -101,10 +111,10 @@
             <div class="card-title"><span class="app-icon car-icon" aria-hidden="true">P</span><h3>Trova Auto</h3></div>
             <p>Salva il parcheggio con una foto e la posizione GPS, condividilo e apri il percorso per tornare all’auto. Il parchimetro ti avvisa prima della scadenza.</p>
             <div class="card-actions">
-              <a class="button button-pink" href="https://play.google.com/store/apps/details?id=it.trovaauto" aria-label="Scarica Trova Auto su Google Play"><span class="play-icon" aria-hidden="true"></span> Scarica su Google Play</a>
+              <a class="button button-pink" href="https://play.google.com/store/apps/details?id=it.trovaauto&amp;hl=it" aria-label="Scarica Trova Auto su Google Play"><span class="play-icon" aria-hidden="true"></span> Scarica su Google Play</a>
               <a class="button button-outline" href="assets/screen1.jpg" data-gallery="trovaauto">Screenshot</a>
             </div>
-            <a class="text-link" href="https://nico8777.github.io/trova-auto-demo/">Prova la demo nel browser</a>
+            <a class="text-link" href="https://nico8777.github.io/trova-auto-demo/?lang=it">Prova la demo nel browser</a>
           </div>
         </article>
 
@@ -118,7 +128,7 @@
             <div class="card-title"><img class="app-icon" src="assets/bingo-0.webp" width="512" height="512" alt="" loading="lazy"><h3>Family Bingo</h3></div>
             <p>Crea una stanza online e gioca a tombola con amici e familiari. Ogni giocatore usa il proprio dispositivo Android. Per maggiorenni, con soli crediti virtuali.</p>
             <div class="card-actions">
-              <a class="button button-pink" href="https://play.google.com/store/apps/details?id=it.nicola.tombola" aria-label="Scarica Family Bingo su Google Play"><span class="play-icon" aria-hidden="true"></span> Scarica su Google Play</a>
+              <a class="button button-pink" href="https://play.google.com/store/apps/details?id=it.nicola.tombola&amp;hl=it" aria-label="Scarica Family Bingo su Google Play"><span class="play-icon" aria-hidden="true"></span> Scarica su Google Play</a>
               <a class="button button-outline" href="assets/bingo-1.webp" data-gallery="bingo">Screenshot</a>
             </div>
             <a class="text-link" href="mailto:nicolalamattinaapp@gmail.com">Assistenza Family Bingo</a>
@@ -157,8 +167,8 @@
             <h3>ScootDash GPS</h3>
             <p>Tachimetro, mappa, registrazione della traccia e navigazione GPS in un’unica app.</p>
             <div class="card-actions">
-              <a class="button button-mint" href="https://play.google.com/apps/testing/com.nicolalamattina.hitway">Apri il test su Google Play</a>
-              <a class="button button-outline" href="scootdash-gps/foreground-service.html">Guarda la demo</a>
+              <a class="button button-mint" href="https://play.google.com/apps/testing/com.nicolalamattina.hitway?hl=it">Apri il test su Google Play</a>
+              <a class="button button-outline" href="scootdash-gps/foreground-service-it.html">Guarda la demo</a>
             </div>
             <p class="note">Per installare la versione di test serve un account Google abilitato.</p>
           </div>
@@ -184,9 +194,9 @@
     <div class="shell footer-inner">
       <a class="brand" href="#inizio"><span class="monogram" aria-hidden="true">NL<span>.</span></span><span>Nicola La Mattina</span></a>
       <nav aria-label="Informative e risorse">
-        <a href="https://nico8777.github.io/trovaauto-site/">Privacy Trova Auto</a>
-        <a href="https://tombola-in-famiglia-privacy.web.app/privacy-policy.html">Privacy Family Bingo</a>
-        <a href="scootdash-gps/privacy.html">Privacy ScootDash GPS</a>
+        <a href="https://nico8777.github.io/trovaauto-site/#privacy">Privacy Trova Auto</a>
+        <a href="https://tombola-in-famiglia-privacy.web.app/privacy-policy.html#it">Privacy Family Bingo</a>
+        <a href="scootdash-gps/privacy.html#italiano">Privacy ScootDash GPS</a>
       </nav>
     </div>
   </footer>
